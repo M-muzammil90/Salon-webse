@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup Products - Glowix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/Makeup.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">✺</span>
+                    <span class="logo-text">Silken Roots</span>
+                </div>
+
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" id="pagesDropdown">
+                                <span>Pages</span> <span class="dropdown-arrow">▼</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                      <li><a href="Makeup.html">Makeup</a></li>
+                            <li><a href="skincare.html">Skin Care</a></li>
+                            <li><a href="Hair_Skin.html">Hair Care</a></li>
+                            <li><a href="Nail.html">Nail Care</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="products.html" class="active">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-contact">
+                    <button class="btn-appointment">
+                        <span><a href="Book Appomment.html">Make An Appointment</a></span>
+                    </button>
+                </div>
+
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                  <ul class="mobile-nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="mobile-dropdown">
+                    <a href="#" class="mobile-dropdown-toggle">
+                        <span>Pages</span> <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="Makeup.html">Makeup</a></li>
+                            <li><a href="skincare.html">Skin Care</a></li>
+                            <li><a href="Hair_Skin.html">Hair Care</a></li>
+                            <li><a href="Nail.html">Nail Care</a></li>
+                    </ul>
+                </li>
+                <li><a href="services.html">Services</a></li>
+            
+                <li><a href="#" class="active">Products</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+                <div class="mobile-contact">
+                   
+                    <button class="btn-appointment">
+                        <span><a href="Book Appomment.html">Make An Appointment</a></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="breadcrumb">
+                    <span>Home / Products / Makeup</span>
+                </div>
+                <h1 class="hero-title">MAKEUP PRODUCTS</h1>
+            </div>
+            <div class="hero-decoration top-right">✺</div>
+            <div class="hero-decoration bottom-left">●</div>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="categories-content">
+                <div class="section-header">
+                    <h2>Premium Makeup Collection</h2>
+                    <p>Discover our curated collection of professional-grade makeup products designed to enhance your natural beauty.</p>
+                </div>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All Makeup</button>
+                    <button class="filter-btn" data-category="foundation">Foundation</button>
+                    <button class="filter-btn" data-category="lipstick">Lipstick</button>
+                    <button class="filter-btn" data-category="eyeshadow">Eyeshadow</button>
+                    <button class="filter-btn" data-category="mascara">Mascara</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="foundation">
+                    <div class="product-image">
+                        <img src="assets/img/Full Coverage Foundation.jpg" alt="Full Coverage Foundation">
+                        <div class="product-badge">Best Seller</div>
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Foundation</div>
+                        <h3>Full Coverage Liquid Foundation</h3>
+                        <p>Long-lasting foundation with SPF protection and natural finish for all-day wear.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(156 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$45.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="lipstick">
+                    <div class="product-image">
+                        <img src="assets/img/Lipstick Set.jpg" alt="Lipstick Set">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Lipstick</div>
+                        <h3>Premium Matte Lipstick Collection</h3>
+                        <p>Set of 6 matte lipsticks in trending shades with moisturizing formula and long wear.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(78 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$79.99</span>
+                            <span class="original-price">$95.00</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="eyeshadow">
+                    <div class="product-image">
+                        <img src="assets/img/Pro Eyeshadow Palette.jpg" alt="Eyeshadow Palette">
+                        <div class="product-badge">New</div>
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Eyeshadow</div>
+                        <h3>Pro Eyeshadow Palette</h3>
+                        <p>18 highly pigmented shades with matte and shimmer finishes for endless looks.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(92 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$65.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="mascara">
+                    <div class="product-image">
+                        <img src="assets/img/Volumizing Shampoo.jpg" alt="Volumizing Mascara">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Mascara</div>
+                        <h3>Lash Volumizing Mascara</h3>
+                        <p>Buildable formula that adds volume and length without clumping or flaking.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(134 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$32.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="foundation">
+                    <div class="product-image">
+                        <img src="assets/img/Hydrating BB Cream.jpg" alt="BB Cream">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Foundation</div>
+                        <h3>Hydrating BB Cream</h3>
+                        <p>Lightweight formula with skincare benefits for natural, everyday coverage.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(89 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$38.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="lipstick">
+                    <div class="product-image">
+                        <img src="assets/img/High-Shine Lip Gloss Set.jpg" alt="Lip Gloss">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Lipstick</div>
+                        <h3>High-Shine Lip Gloss Set</h3>
+                        <p>Non-sticky formula with vitamin E for hydrated, glossy lips in 5 beautiful shades.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(67 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$42.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="eyeshadow">
+                    <div class="product-image">
+                        <img src="assets/img/Precision Liquid Eyeliner.jpg" alt="Eyeliner">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Eyeshadow</div>
+                        <h3>Precision Liquid Eyeliner</h3>
+                        <p>Waterproof formula with fine tip applicator for sharp, precise lines.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(112 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$28.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="mascara">
+                    <div class="product-image">
+                        <img src="assets/img/Lash Enhancing Primer.jpg" alt="Lash Primer">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Mascara</div>
+                        <h3>Lash Enhancing Primer</h3>
+                        <p>Prep lashes for maximum volume and length with this conditioning primer.</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(98 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$24.99</span>
+                        </div>
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-section">
+                <button class="btn-load-more">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="testimonials-content">
+                <div class="testimonial-image">
+                    <img src="assets/img/Makeup Products.jpg" alt="Makeup Products">
+                </div>
+                <div class="testimonial-text">
+                    <div class="section-badge">CUSTOMER REVIEWS</div>
+                    <h2>What our customers say about our makeup products</h2>
+                    <blockquote>
+                        "I've been using Glowix makeup products for over a year now, and I can honestly say they've transformed my beauty routine. The quality is exceptional and the results speak for themselves!"
+                    </blockquote>
+                    <div class="client-info">
+                        <span class="client-name">Sarah Johnson</span>
+                        <span class="client-title">Makeup Enthusiast</span>
+                    </div>
+                    <div class="testimonial-cards">
+                        <div class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1200&auto=format&fit=crop" alt="Customer 1">
+                            <div class="card-content">
+                                <span class="client-name">Emma Wilson</span>
+                                <p>"Amazing quality!"</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" alt="Customer 2">
+                            <div class="card-content">
+                                <span class="client-name">Michael Chen</span>
+                                <p>"Great value!"</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop" alt="Customer 3">
+                            <div class="card-content">
+                                <span class="client-name">Lisa Rodriguez</span>
+                                <p>"Love the results!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay Updated with Our Latest Makeup Products</h2>
+                    <p>Subscribe to our newsletter and be the first to know about new products, exclusive offers, and beauty tips.</p>
+                </div>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button class="btn-subscribe">
+                        <span>Subscribe</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">✺</span>
+                        <span class="logo-text">Silken Roots</span>
+                    </div>
+                    <p>Transforming beauty with expert care and personalized treatments.</p>
+                    <div class="social-icons">
+                        <span class="social-icon">P</span>
+                        <span class="social-icon">X</span>
+                        <span class="social-icon">f</span>
+                        <span class="social-icon">📷</span>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Link</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Product Categories</h3>
+                    <ul>
+                        <li><a href="#">Skincare</a></li>
+                        <li><a href="#">Makeup</a></li>
+                        <li><a href="#">Hair Care</a></li>
+                        <li><a href="#">Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span>Copyright © 2025 All Rights Reserved.</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>/</span>
+                    <a href="#">Terms & Conditions</a>
+                    <span>/</span>
+                    <a href="#">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+      <!-- Product Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalProductImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-category" id="modalProductCategory"></div>
+                    <h3 id="modalProductTitle"></h3>
+                    <p id="modalProductDescription"></p>
+                    <div class="modal-rating" id="modalProductRating"></div>
+                    <div class="modal-price" id="modalProductPrice"></div>
+                    <div class="modal-actions">
+                        <button class="btn-add-to-cart">Add to Cart</button>
+                        <button class="btn-buy-now">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+     <!-- Floating Icons -->
+    <div class="floating-icons">
+        <div class="floating-icon cart">
+            <span>🛒</span>
+            <span class="cart-count">0</span>
+        </div>
+        <div class="floating-icon document">
+            <span>📄</span>
+        </div>
+    </div>
+
+    <script src="assets/js/Makeup.js"></script>
+</body>
+</html>

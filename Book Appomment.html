@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Glowix Beauty Salon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #E67E22;
+            --primary-dark: #D35400;
+            --secondary: #4A2C20;
+            --light: #F8F5F0;
+            --accent: #7a6355;
+            --white: #ffffff;
+        }
+        
+        body {
+            
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+      /* ===== SCROLL TO TOP BUTTON ===== */
+#scrollToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+#scrollToTop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#scrollToTop:hover {
+    background-color: var(--text-color);
+}
+/* Header */
+.nav-container{
+    max-width: 1330px;
+    margin: 0 auto;
+}
+.header {
+    background-color: #ffffff;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     font-family: 'Poppins';
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background-color: #E67E22;
+    color: #4A2C20;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-text {
+       font-family: 'Poppins';
+    font-size: 26px;
+    font-weight: 700;
+    color: #000000
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu a {
+       text-decoration: none;
+    color: #000000;
+    font-weight: 500;
+    transition: color 0.3s 
+ease, font-weight 0.3s 
+ease;
+    display: flex
+;
+    align-items: center;
+    gap: 5px;
+    font-size: 18px;
+    font-family: 'Poppins';
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #ff7800;
+    font-weight: 600;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    color: #4A2C20;
+       transition: transform 0.3s ease;
+}
+
+.header-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.phone-icon {
+    font-size: 16px;
+}
+
+.phone-number {
+    color: #000000;
+    font-weight: 500;
+}
+
+
+.btn-appointment {
+    width: 100%;
+    padding: 15px 30px;
+    margin-top: 10px;
+    /* background-color: black; */
+       background: #ff7800;
+    color: var(--white);
+    border: none;
+    border-radius: 44px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s 
+ease;
+}
+
+.btn-appointment:hover {
+    background-color: #D35400;
+}
+.btn-appointment a {
+   text-decoration: none;
+   color: white;
+}
+/* Dropdown specific styles */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #F8F5F0;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 1;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 5px;
+}
+
+.dropdown-menu li a {
+    color: #4A2C20;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+    background-color: rgba(230, 126, 34, 0.1);
+    color: #E67E22;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 100%;
+    background-color: #4A2C20;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Menu Styles */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #F8F5F0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    padding: 20px 0;
+    z-index: 99;
+}
+
+.mobile-menu.active {
+    display: block;
+}
+
+.mobile-nav-menu {
+    list-style: none;
+    padding: 0 20px;
+    margin: 0;
+}
+
+.mobile-nav-menu li {
+    margin-bottom: 15px;
+}
+
+.mobile-nav-menu a {
+    display: block;
+    text-decoration: none;
+    color: #4A2C20;
+    font-weight: 500;
+    padding: 10px 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-nav-menu a:hover,
+.mobile-nav-menu a.active {
+    color: #E67E22;
+}
+
+.mobile-contact {
+    padding: 20px;
+    border-top: 1px solid rgba(74, 44, 32, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mobile-contact .phone {
+    justify-content: center;
+}
+
+.mobile-contact .btn-appointment {
+    width: 100%;
+    text-align: center;
+}
+
+/* Mobile Dropdown specific styles */
+.mobile-dropdown-menu {
+    display: none;
+    list-style: none;
+    padding-left: 20px;
+    background-color: #F0EADF;
+    border-left: 2px solid #E67E22;
+    margin-top: 10px;
+}
+
+.mobile-dropdown-menu li {
+    margin: 0;
+}
+
+.mobile-dropdown-menu a {
+    padding: 8px 0;
+    justify-content: flex-start;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .header-contact {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    
+    .phone-number {
+        font-size: 14px;
+    }
+    
+    .btn-appointment {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu,
+    .header-contact {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .header-content {
+        position: relative;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 20px;
+    }
+    
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+    
+    .header {
+     padding: 15px 30px;
+    }
+}
+
+/* Animation for menu toggle */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: rgba(230, 126, 34, 0.1);
+            padding: 15px 0;
+            margin-bottom: 40px;
+        }
+        
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+        }
+        
+        .breadcrumb a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Appointment Hero */
+        .appointment-hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .appointment-title {
+              font-size: 45px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #000000;
+    font-family: inherit;
+        }
+        
+        .appointment-subtitle {
+              font-size: 1.2rem;
+    color: #000000;
+    max-width: 700px;
+    margin: 0 auto 40px;
+        }
+        
+        /* Appointment Section */
+        .appointment-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .appointment-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+               font-size: 37px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #000000;
+    text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+                display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #000000;
+    font-size: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A2C20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        /* Appointment Info */
+        .appointment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .info-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .info-title {
+           font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #000000;
+    display: flex
+;
+    align-items: center;
+    gap: 10px;
+        }
+        
+        .info-title i {
+            color: var(--primary);
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-name {
+               font-weight: 500;
+    color: black;
+    font-size: 16px;
+        }
+        
+        .service-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        .contact-details h4 {
+
+            margin-bottom: 5px;
+              font-size: 1rem;
+
+        }
+        
+        .contact-details p {
+         color: #000000;
+        }
+        
+        /* Why Choose Us */
+        .why-choose {
+            padding: 60px 40px;
+            border-radius: 20px;
+  
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+             text-align: center;
+    font-size: 45px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #000000;
+    text-transform: capitalize;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 30px;
+        }
+        
+        .feature-title {
+              font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #000000;
+        }
+        
+        .feature-description {
+              color: #000000;
+    line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-column p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+        .logoo{
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        .logo-textt{
+            color: white;
+            font-size: 30px;
+            font-family: poppins;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .appointment-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-menu {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .appointment-title {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .appointment-title {
+                font-size: 2rem;
+            }
+            
+            .appointment-form {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Scroll to top button -->
+    <button id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+ <header class="header">
+    <div class="nav-container">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">✺</span>
+                <span class="logo-text">Silken Roots</span>
+            </div>
+
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" id="pagesDropdown">
+                            <span>Pages</span> <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                             <li><a href="Makeup.html">Makeup</a></li>
+                            <li><a href="skincare.html">Skin Care</a></li>
+                            <li><a href="Hair_Skin.html">Hair Care</a></li>
+                            <li><a href="Nail.html">Nail Care</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="services.html">Services</a></li>
+           
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-contact">
+                
+                <button class="btn-appointment">
+                    <span><a href="Book Appomment.html">Make An Appointment</a></span>
+                </button>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li class="mobile-dropdown">
+                    <a href="#" class="mobile-dropdown-toggle">
+                        <span>Pages</span> <span class="dropdown-arrow">▼</span>
+                    </a>
+                      <ul class="mobile-nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="mobile-dropdown">
+                    <a href="#" class="mobile-dropdown-toggle">
+                        <span>Pages</span> <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                   <li><a href="Makeup.html">Makeup</a></li>
+                            <li><a href="skincare.html">Skin Care</a></li>
+                            <li><a href="Hair_Skin.html">Hair Care</a></li>
+                            <li><a href="Nail.html">Nail Care</a></li>
+                    </ul>
+                </li>
+                <li><a href="services.html">Services</a></li>
+            
+                <li><a href="#" class="active">Products</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="mobile-contact">
+                <div class="phone">
+                    <span class="phone-icon">📞</span>
+                    <span class="phone-number">(+22) 123 456 789</span>
+                </div>
+                <button class="btn-appointment">
+                    <span>Make An Appointment</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="#">Home</a> / <span>Make An Appointment</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Hero -->
+    <section class="container appointment-hero">
+        <h1 class="appointment-title">Schedule Your Beauty Appointment</h1>
+        <p class="appointment-subtitle">Book your personalized beauty treatment with our expert team. We're here to help you look and feel your best.</p>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="container appointment-section">
+        <div class="appointment-form">
+            <h2 class="form-title">Book Your Appointment</h2>
+            <form id="appointmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Choose a service</option>
+                            <option value="facial">Facial Treatment - $85</option>
+                            <option value="massage">Relaxing Massage - $120</option>
+                            <option value="hair">Hair Styling - $65</option>
+                            <option value="manicure">Manicure & Pedicure - $75</option>
+                            <option value="waxing">Waxing Services - $40</option>
+                            <option value="makeup">Bridal Makeup - $250</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor">Preferred Specialist</label>
+                        <select id="doctor" class="form-control" required>
+                            <option value="">Choose a specialist</option>
+                            <option value="dr-neha">Dr. Neha Verma</option>
+                            <option value="dr-cameron">Dr. Cameron Williamson</option>
+                            <option value="dr-ayesha">Dr. Ayesha Kapoor</option>
+                            <option value="dr-rahul">Dr. Rahul Mehta</option>
+                            <option value="any">Any Available Specialist</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <select id="time" class="form-control" required>
+                            <option value="">Select a time</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Additional Notes (Optional)</label>
+                    <textarea id="message" class="form-control" rows="4" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="far fa-calendar-check"></i>
+                    <span>Book Appointment</span>
+                </button>
+            </form>
+        </div>
+        
+        <div class="appointment-info">
+            <div class="info-card">
+                <h3 class="info-title"><i class="fas fa-concierge-bell"></i> Our Services</h3>
+                <ul class="service-list">
+                    <li>
+                        <span class="service-name">Facial Treatment</span>
+                        <span class="service-price">$85</span>
+                    </li>
+                    <li>
+                        <span class="service-name">Relaxing Massage</span>
+                        <span class="service-price">$120</span>
+                    </li>
+                    <li>
+                        <span class="service-name">Hair Styling</span>
+                        <span class="service-price">$65</span>
+                    </li>
+                    <li>
+                        <span class="service-name">Manicure & Pedicure</span>
+                        <span class="service-price">$75</span>
+                    </li>
+                    <li>
+                        <span class="service-name">Waxing Services</span>
+                        <span class="service-price">From $40</span>
+                    </li>
+                    <li>
+                        <span class="service-name">Bridal Makeup</span>
+                        <span class="service-price">$250</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3 class="info-title"><i class="fas fa-clock"></i> Working Hours</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="far fa-calendar"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Monday - Saturday</h4>
+                            <p>9:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="far fa-calendar-times"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Sunday</h4>
+                            <p>Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3 class="info-title"><i class="fas fa-phone-alt"></i> Contact Info</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>(+22) 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@glowix.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Address</h4>
+                            <p>123 Beauty Street, Glow City</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="container why-choose">
+        <h2 class="section-title">Why Choose Glowix</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="feature-title">Expert Specialists</h3>
+                <p class="feature-description">Our team of certified beauty specialists have years of experience and training in the latest techniques.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h3 class="feature-title">Premium Products</h3>
+                <p class="feature-description">We use only the highest quality, professional-grade products that are safe and effective for your skin.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="feature-title">Flexible Scheduling</h3>
+                <p class="feature-description">We offer convenient appointment times to fit your busy schedule, including evening and weekend slots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logoo">
+                <span class="logo-icon">✺</span>
+                <span class="logo-textt">Silken Roots</span>
+            </div>
+                    <p>Transforming beauty with expert care and personalized treatments.</p>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>(+22) 123 456 789</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@glowix.com</span>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Facial Treatments</a></li>
+                        <li><a href="#">Massage Therapy</a></li>
+                        <li><a href="#">Hair Services</a></li>
+                        <li><a href="#">Nail Care</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and beauty tips.</p>
+                    <div style="display: flex; margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="padding: 10px; border: none; border-radius: 5px 0 0 5px; flex: 1;">
+                        <button style="background: var(--primary); color: white; border: none; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Glowix Beauty Salon. All Rights Reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const body = document.body;
+
+menuToggle.addEventListener('click', function() {
+    this.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+    body.classList.toggle('no-scroll'); // Prevents scrolling when menu is open
+});
+
+// Close mobile menu when clicking on a link
+const mobileLinks = document.querySelectorAll('.mobile-nav-menu a');
+mobileLinks.forEach(link => {
+    link.addEventListener('click', function() {
+        // Delay to allow for navigation before menu closes
+        setTimeout(() => {
+            menuToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }, 300);
+    });
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const isClickInsideMenu = mobileMenu.contains(event.target);
+    const isClickOnToggle = menuToggle.contains(event.target);
+    
+    if (!isClickInsideMenu && !isClickOnToggle && mobileMenu.classList.contains('active')) {
+        menuToggle.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        body.classList.remove('no-scroll');
+    }
+});
+
+// Desktop dropdown functionality (hover-based)
+const desktopDropdown = document.querySelector('.nav .dropdown');
+const desktopDropdownToggle = document.getElementById('pagesDropdown');
+const desktopDropdownMenu = document.querySelector('.dropdown-menu');
+
+// Handle hover for dropdown on desktop
+if (desktopDropdown) {
+    desktopDropdown.addEventListener('mouseenter', () => {
+        desktopDropdown.classList.add('active');
+    });
+    desktopDropdown.addEventListener('mouseleave', () => {
+        desktopDropdown.classList.remove('active');
+    });
+}
+
+// Mobile dropdown functionality (click-based)
+const mobileDropdownToggle = document.querySelector('.mobile-dropdown-toggle');
+const mobileDropdownMenu = document.querySelector('.mobile-dropdown-menu');
+
+if (mobileDropdownToggle) {
+    mobileDropdownToggle.addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent default link behavior
+        
+        // Close other open dropdowns
+        document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+            if (menu !== mobileDropdownMenu) {
+                menu.style.display = 'none';
+            }
+        });
+
+        // Toggle the current dropdown
+        mobileDropdownMenu.style.display = mobileDropdownMenu.style.display === 'block' ? 'none' : 'block';
+    });
+}
+
+
+        // Form submission handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const service = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            
+            // Show confirmation message
+            alert(`Thank you, ${firstName}! Your appointment for ${service} has been booked successfully. We will contact you shortly to confirm.`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+        
+        // Add animation to feature cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
