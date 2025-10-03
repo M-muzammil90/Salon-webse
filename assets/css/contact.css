@@ -797,7 +797,7 @@ ease;
 
 @media (max-width: 768px) {
     .header-content {
-        flex-direction: column;
+     flex-direction: none;
         gap: 20px;
     }
     

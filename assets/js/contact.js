@@ -499,3 +499,47 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('Glowix Contact Page loaded successfully!');
 });
 
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // form ko submit hone se roka
+        let errors = [];
+        
+        let firstName = document.getElementById("firstName").value.trim();
+        let lastName = document.getElementById("lastName").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let message = document.getElementById("message").value.trim();
+        
+        // Name validation
+        if (firstName.length < 2) {
+            errors.push("First name must be at least 2 characters.");
+        }
+        if (lastName.length < 2) {
+            errors.push("Last name must be at least 2 characters.");
+        }
+        
+        // Email validation (regex)
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!emailPattern.test(email)) {
+            errors.push("Enter a valid email address.");
+        }
+        
+        // Phone validation (minimum 10 digits)
+        let phonePattern = /^[0-9]{10,15}$/;
+        if (!phonePattern.test(phone)) {
+            errors.push("Enter a valid phone number (10–15 digits).");
+        }
+        
+        // Message validation
+        if (message.length < 10) {
+            errors.push("Message must be at least 10 characters long.");
+        }
+        
+        let errorBox = document.getElementById("formErrors");
+        if (errors.length > 0) {
+            errorBox.innerHTML = errors.join("<br>");
+        } else {
+            errorBox.innerHTML = "<span style='color: green;'>Form submitted successfully!</span>";
+            // Yahan aap AJAX / backend code add kar sakte ho
+            document.getElementById("contactForm").reset();
+        }
+    });

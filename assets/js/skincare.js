@@ -417,9 +417,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const mobileMenuStyles = document.createElement('style');
         mobileMenuStyles.textContent = `
             @media (max-width: 768px) {
-                .mobile-menu-btn {
-                    display: block !important;
-                }
                 
                 .nav {
                     display: none;
